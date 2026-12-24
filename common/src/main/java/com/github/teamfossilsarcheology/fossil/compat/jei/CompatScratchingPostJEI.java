@@ -32,8 +32,7 @@ public class CompatScratchingPostJEI implements IIngredientSubtypeInterpreter<It
 
 	public static List<CraftingRecipe> createRecipes(IStackHelper stackHelper) {
 		List<CraftingRecipe> list = new ArrayList<>();
-		BuiltInRegistries.ITEM.forEach(x -> {
-			Item item = x;
+		BuiltInRegistries.ITEM.forEach(item -> {
 			if (CompatScratchingPostRecipe.isValid(item.getDefaultInstance())) {
 				list.add(makeRecipe((BlockItem) item));
 			}
@@ -42,14 +41,13 @@ public class CompatScratchingPostJEI implements IIngredientSubtypeInterpreter<It
 
 	}
 
-	private static CraftingRecipe makeRecipe(BlockItem block) {
-		ItemStack output = ToyScratchingPostItem.CompatScratchingPost.getOfType(block.getBlock());
+	private static ShapedRecipe makeRecipe(BlockItem blockItem) {
+		ItemStack output = ToyScratchingPostItem.CompatScratchingPost.getOfType(blockItem.getBlock());
 		Ingredient wool = Ingredient.of(ItemTags.WOOL);
 		NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, wool, wool, wool, wool,
-				Ingredient.of(Items.STICK), wool, Ingredient.EMPTY, Ingredient.of(block), Ingredient.EMPTY);
+				Ingredient.of(Items.STICK), wool, Ingredient.EMPTY, Ingredient.of(blockItem), Ingredient.EMPTY);
 		return new ShapedRecipe(
-				FossilMod.location("compat_scratching_post_" + block.arch$registryName().toString().replace(':', '-')),
-				NONE, CraftingBookCategory.MISC, 3, 3, inputs, output);
-
+				FossilMod.location("compat_scratching_post_" + blockItem.arch$registryName().toString().replace(':', '-')),
+				"", CraftingBookCategory.MISC, 3, 3, inputs, output);
 	}
 }

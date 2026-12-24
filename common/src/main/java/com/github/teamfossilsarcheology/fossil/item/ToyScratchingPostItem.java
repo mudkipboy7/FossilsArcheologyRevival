@@ -73,8 +73,6 @@ public class ToyScratchingPostItem extends Item {
 
 		public CompatScratchingPost(Properties properties) {
 			super(null, properties);
-			// This here defines the different compat types, maybe move them elsewhere
-			// eventually
 		}
 
 		public static ItemStack getOfType(Block block) {

@@ -5,6 +5,7 @@ import com.github.teamfossilsarcheology.fossil.item.ToyTetheredLogItem;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.github.teamfossilsarcheology.fossil.network.S2CSyncToyAnimationMessage;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -21,6 +22,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
+import java.nio.charset.Charset;
 import java.util.List;
 
 public class ToyTetheredLog extends ToyBase {
@@ -120,4 +122,20 @@ public class ToyTetheredLog extends ToyBase {
     public float getVoicePitch() {
         return super.getVoicePitch() * 0.2f;
     }
+	/*
+	 * mud- These two methods fix a glitch where it doesn't load the varients properly on
+	 * the client on fabric.
+	 */
+	@Override
+	public void saveAdditionalSpawnData(FriendlyByteBuf buf) {
+		buf.writeInt(this.getWoodTypeName().length());
+		buf.writeCharSequence(this.getWoodTypeName(), Charset.defaultCharset());
+	}
+
+	@Override
+	public void loadAdditionalSpawnData(FriendlyByteBuf buf) {
+		int length = buf.readInt();
+		CharSequence chars = buf.readCharSequence(length, Charset.defaultCharset());
+		this.setWoodType(String.valueOf(chars));
+	}
 }

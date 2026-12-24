@@ -14,6 +14,7 @@ import me.shedaniel.rei.api.client.registry.display.DisplayRegistry;
 import me.shedaniel.rei.api.client.registry.screen.ExclusionZones;
 import me.shedaniel.rei.api.client.registry.screen.ScreenRegistry;
 import me.shedaniel.rei.api.common.util.EntryStacks;
+import me.shedaniel.rei.plugin.client.categories.crafting.filler.CraftingRecipeFiller;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.world.item.crafting.RecipeManager;
 
@@ -21,6 +22,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FossilREIClientPlugin implements REIClientPlugin {
+	private static final CraftingRecipeFiller<?> COMPAT_SCRATCHING_POST = new CompatScratchingPostREI();
+	private static final CraftingRecipeFiller<?> COMPAT_TETHERED_LOG = new CompatTetheredLogREI();
 
     @Override
     public void registerCategories(CategoryRegistry registry) {
@@ -32,6 +35,9 @@ public class FossilREIClientPlugin implements REIClientPlugin {
         registry.addWorkstations(AnalyzerDisplay.ID, EntryStacks.of(ModBlocks.ANALYZER.get()));
         registry.add(new SifterCategory());
         registry.addWorkstations(SifterDisplay.ID, EntryStacks.of(ModBlocks.SIFTER.get()));
+        COMPAT_SCRATCHING_POST.registerCategories(registry);
+        COMPAT_TETHERED_LOG.registerCategories(registry);
+
     }
 
     @Override
@@ -61,5 +67,9 @@ public class FossilREIClientPlugin implements REIClientPlugin {
         registry.registerRecipeFiller(CultureVatRecipe.class, ModRecipes.CULTURE_VAT_TYPE.get(), recipe -> new CultureVatDisplay(recipe, recipeManager));
         registry.registerRecipeFiller(AnalyzerRecipe.class, ModRecipes.ANALYZER_TYPE.get(), AnalyzerDisplay::new);
         registry.registerRecipeFiller(SifterRecipe.class, ModRecipes.SIFTER_TYPE.get(), SifterDisplay::new);
+        COMPAT_SCRATCHING_POST.registerDisplays(registry);
+        COMPAT_TETHERED_LOG.registerDisplays(registry);
+
     }
+    
 }

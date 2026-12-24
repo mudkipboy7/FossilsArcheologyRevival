@@ -82,7 +82,7 @@ public abstract class ToyBaseRenderer<T extends ToyBase> extends EntityRenderer<
 				greenness = greenness / pixels.length;
 				blueness = blueness / pixels.length;
 				color = new Color(redness, greenness, blueness, 1).getRGB();
-				System.out.println(color);
+				//System.out.println(color);
 
 			}
 			ITEM_COLORS.put(block, color);

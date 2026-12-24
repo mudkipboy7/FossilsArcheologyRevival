@@ -34,8 +34,7 @@ public class CompatTetheredLogJEI implements IIngredientSubtypeInterpreter<ItemS
 
 	public static List<CraftingRecipe> createRecipes(IStackHelper stackHelper) {
 		List<CraftingRecipe> list = new ArrayList<>();
-		BuiltInRegistries.ITEM.forEach(x -> {
-			Item item = x;
+		BuiltInRegistries.ITEM.forEach(item -> {
 			if (CompatTetheredLogRecipe.isValid(item.getDefaultInstance())) {
 				list.add(makeRecipe((BlockItem) item));
 			}
@@ -44,13 +43,12 @@ public class CompatTetheredLogJEI implements IIngredientSubtypeInterpreter<ItemS
 
 	}
 
-	private static CraftingRecipe makeRecipe(BlockItem block) {
-		ItemStack output = ToyTetheredLogItem.CompatTetheredLog.getOfType(block.getBlock());
+	private static ShapedRecipe makeRecipe(BlockItem blockItem) {
+		ItemStack output = ToyTetheredLogItem.CompatTetheredLog.getOfType(blockItem.getBlock());
 		NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, Ingredient.of(Items.STRING),
-				Ingredient.of(Items.STRING), Ingredient.of(block));
+				Ingredient.of(Items.STRING), Ingredient.of(blockItem));
 		return new ShapedRecipe(
-				FossilMod.location("compat_tethered_log_" + block.arch$registryName().toString().replace(':', '-')),
-				NONE, CraftingBookCategory.MISC, 1, 3, inputs, output);
-
+				FossilMod.location("compat_tethered_log_" + blockItem.arch$registryName().toString().replace(':', '-')),
+				"", CraftingBookCategory.MISC, 1, 3, inputs, output);
 	}
 }
