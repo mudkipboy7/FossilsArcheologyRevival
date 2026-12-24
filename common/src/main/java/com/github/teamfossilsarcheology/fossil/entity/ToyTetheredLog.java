@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.entity;
 
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
+import com.github.teamfossilsarcheology.fossil.item.ToyTetheredLogItem;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.github.teamfossilsarcheology.fossil.network.S2CSyncToyAnimationMessage;
 import net.minecraft.nbt.CompoundTag;
@@ -87,7 +88,10 @@ public class ToyTetheredLog extends ToyBase {
     @Nullable
     @Override
     public ItemStack getPickResult() {
-        return new ItemStack(ModItems.TOY_TETHERED_LOGS.get(getWoodTypeName()).get());
+    	if(!ModItems.TOY_TETHERED_LOGS.containsKey(getWoodTypeName())){
+    		return ToyTetheredLogItem.CompatTetheredLog.getOfType(getWoodTypeName());
+    	}
+    	return new ItemStack(ModItems.TOY_TETHERED_LOGS.get(getWoodTypeName()).get()); 
     }
 
     public void setWoodType(String woodType) {

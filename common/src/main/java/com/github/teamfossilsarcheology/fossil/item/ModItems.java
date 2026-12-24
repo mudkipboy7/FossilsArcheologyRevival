@@ -159,7 +159,11 @@ public class ModItems {
 
     public static final Map<DyeColor, RegistrySupplier<ToyBallItem>> TOY_BALLS = Arrays.stream(DyeColor.values()).collect(Collectors.toMap(Function.identity(), ModItems::registerBall));
     public static final Map<String, RegistrySupplier<ToyTetheredLogItem>> TOY_TETHERED_LOGS = WoodType.values().filter(ToyBase::isVanillaWood).collect(Collectors.toMap(WoodType::name, ModItems::registerTetheredLog));
+    public static final RegistrySupplier<Item> TOY_TETHERED_LOG_COMPAT = ITEMS.register("toy_tethered_log_compat",
+            () -> new ToyTetheredLogItem.CompatTetheredLog(new Item.Properties()));
     public static final Map<String, RegistrySupplier<ToyScratchingPostItem>> TOY_SCRATCHING_POSTS = WoodType.values().filter(ToyBase::isVanillaWood).collect(Collectors.toMap(WoodType::name, ModItems::registerScratchingPost));
+    public static final RegistrySupplier<Item> TOY_SCRATCHING_POST_COMPAT = ITEMS.register("toy_scratching_post_compat",
+            () -> new ToyScratchingPostItem.CompatScratchingPost(new Item.Properties()));
 
     private static <T extends Mob> RegistrySupplier<SpawnEggItem> registerSpawnEgg(String id, RegistrySupplier<EntityType<T>> type, int color1, int color2) {
         return ITEMS.register(id, () -> new ArchitecturySpawnEggItem(type, color1, color2, new Item.Properties().arch$tab(ModTabs.FA_MOB_ITEM_TAB)));
@@ -170,11 +174,11 @@ public class ModItems {
     }
 
     private static RegistrySupplier<ToyTetheredLogItem> registerTetheredLog(WoodType woodType) {
-        return ITEMS.register("toy_tethered_log_" + woodType.name(), () -> new ToyTetheredLogItem(woodType, new Item.Properties().arch$tab(ModTabs.FA_BLOCK_TAB)));
+        return ITEMS.register("toy_tethered_log_" + woodType.name(), () -> new ToyTetheredLogItem(woodType.name(), new Item.Properties().arch$tab(ModTabs.FA_BLOCK_TAB)));
     }
 
     private static RegistrySupplier<ToyScratchingPostItem> registerScratchingPost(WoodType woodType) {
-        return ITEMS.register("toy_scratching_post_" + woodType.name(), () -> new ToyScratchingPostItem(woodType, new Item.Properties().arch$tab(ModTabs.FA_BLOCK_TAB)));
+        return ITEMS.register("toy_scratching_post_" + woodType.name(), () -> new ToyScratchingPostItem(woodType.name(), new Item.Properties().arch$tab(ModTabs.FA_BLOCK_TAB)));
     }
 
     public static void register() {

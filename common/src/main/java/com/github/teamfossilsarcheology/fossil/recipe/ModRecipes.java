@@ -11,6 +11,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
@@ -40,7 +41,12 @@ public class ModRecipes {
             () -> new MachineFuel.Serializer(CULTURE_VAT_FUEL_TYPE));
     public static final RegistrySupplier<MachineFuel.Serializer> WORKTABLE_FUEL_SERIALIZER = SERIALIZERS.register("worktable_fuel",
             () -> new MachineFuel.Serializer(WORKTABLE_FUEL_TYPE));
-
+    
+	public static final RegistrySupplier<RecipeSerializer<CompatScratchingPostRecipe>> COMPAT_SCRATCHING_POST = SERIALIZERS
+			.register("compat_scratching_post", () -> new SimpleCraftingRecipeSerializer<>(CompatScratchingPostRecipe::new));
+	public static final RegistrySupplier<RecipeSerializer<CompatTetheredLogRecipe>> COMPAT_TETHERED_LOG = SERIALIZERS
+			.register("compat_tethered_log", () -> new SimpleCraftingRecipeSerializer<>(CompatTetheredLogRecipe::new));
+	
     public static void register() {
         SERIALIZERS.register();
         TYPES.register();

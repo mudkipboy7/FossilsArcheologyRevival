@@ -22,6 +22,8 @@ import com.github.teamfossilsarcheology.fossil.entity.animation.ClientAnimationI
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.*;
 import com.github.teamfossilsarcheology.fossil.inventory.ModMenus;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
+import com.github.teamfossilsarcheology.fossil.item.ToyScratchingPostItem;
+import com.github.teamfossilsarcheology.fossil.item.ToyTetheredLogItem;
 import com.github.teamfossilsarcheology.fossil.network.C2SRidingActionMessage;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.github.teamfossilsarcheology.fossil.util.Version;
@@ -302,8 +304,8 @@ public class ClientInit {
         EntityModelLayerRegistry.register(QuaggaModel.LAYER, QuaggaModel::createBodyLayer);
         EntityModelLayerRegistry.register(SentryPiglinModel.LAYER, SentryPiglinModel::createBodyLayer);
         EntityModelLayerRegistry.register(ToyBallModel.LAYER, ToyBallModel::createBodyLayer);
-        EntityModelLayerRegistry.register(ToyScratchingPostModel.LAYER, ToyScratchingPostModel::createBodyLayer);
-        EntityModelLayerRegistry.register(ToyTetheredLogModel.LAYER, ToyTetheredLogModel::createBodyLayer);
+        //EntityModelLayerRegistry.register(ToyScratchingPostModel.LAYER, ToyScratchingPostModel::createBodyLayer);
+        //EntityModelLayerRegistry.register(ToyTetheredLogModel.LAYER, ToyTetheredLogModel::createBodyLayer);
 
         EntityModelLayerRegistry.register(AncientChestRenderer.LAYER, AncientChestRenderer::createBodyLayer);
         EntityModelLayerRegistry.register(EmbryoGenericModel.LAYER, EmbryoGenericModel::createBodyLayer);
@@ -451,5 +453,19 @@ public class ClientInit {
             }
             return BiomeColors.getAverageFoliageColor(blockAndTintGetter, blockPos);
         }, ModBlocks.FERNS.get());
+		ColorHandlerRegistry.registerItemColors((itemStack, tintIndex) -> {
+			if (tintIndex == 1)
+				return 0xffffff;
+			else
+				return ToyBaseRenderer
+						.getAverageColorOfBlock(ToyScratchingPostItem.CompatScratchingPost.getTypeOf(itemStack));
+		}, ModItems.TOY_SCRATCHING_POST_COMPAT.get());
+		ColorHandlerRegistry.registerItemColors((itemStack, tintIndex) -> {
+			if (tintIndex == 1)
+				return 0xffffff;
+			else
+				return ToyBaseRenderer
+						.getAverageColorOfBlock(ToyTetheredLogItem.CompatTetheredLog.getTypeOf(itemStack));
+		}, ModItems.TOY_TETHERED_LOG_COMPAT.get());
     }
 }

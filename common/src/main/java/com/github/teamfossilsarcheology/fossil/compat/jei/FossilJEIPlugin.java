@@ -6,16 +6,19 @@ import com.github.teamfossilsarcheology.fossil.client.gui.AnalyzerScreen;
 import com.github.teamfossilsarcheology.fossil.client.gui.CultureVatScreen;
 import com.github.teamfossilsarcheology.fossil.client.gui.SifterScreen;
 import com.github.teamfossilsarcheology.fossil.client.gui.WorktableScreen;
+import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import com.github.teamfossilsarcheology.fossil.item.ModTabs;
 import com.github.teamfossilsarcheology.fossil.recipe.*;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.renderer.Rect2i;
@@ -54,6 +57,8 @@ public class FossilJEIPlugin implements IModPlugin {
         registration.addRecipes(CULTURE_VAT, recipeManager.getAllRecipesFor(ModRecipes.CULTURE_VAT_TYPE.get()));
         registration.addRecipes(SIFTER, recipeManager.getAllRecipesFor(ModRecipes.SIFTER_TYPE.get()));
         registration.addRecipes(WORKTABLE, recipeManager.getAllRecipesFor(ModRecipes.WORKTABLE_TYPE.get()));
+        registration.addRecipes(RecipeTypes.CRAFTING, CompatScratchingPostJEI.createRecipes(registration.getJeiHelpers().getStackHelper()));
+        registration.addRecipes(RecipeTypes.CRAFTING, CompatTetheredLogJEI.createRecipes(registration.getJeiHelpers().getStackHelper()));
     }
 
     @Override
@@ -82,5 +87,10 @@ public class FossilJEIPlugin implements IModPlugin {
             }
         });
     }
+	@Override
+	public void registerItemSubtypes(ISubtypeRegistration registration) {
+		registration.registerSubtypeInterpreter(ModItems.TOY_SCRATCHING_POST_COMPAT.get(), CompatScratchingPostJEI.INSTANCE);
+		registration.registerSubtypeInterpreter(ModItems.TOY_TETHERED_LOG_COMPAT.get(), CompatTetheredLogJEI.INSTANCE);
 
+	}
 }

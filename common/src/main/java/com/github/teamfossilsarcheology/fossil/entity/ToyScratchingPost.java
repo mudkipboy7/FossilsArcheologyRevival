@@ -1,6 +1,9 @@
 package com.github.teamfossilsarcheology.fossil.entity;
 
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
+import com.github.teamfossilsarcheology.fossil.item.ToyScratchingPostItem;
+import com.github.teamfossilsarcheology.fossil.item.ToyTetheredLogItem;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -9,6 +12,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -47,7 +51,10 @@ public class ToyScratchingPost extends ToyBase {
     @Nullable
     @Override
     public ItemStack getPickResult() {
-        return new ItemStack(ModItems.TOY_SCRATCHING_POSTS.get(getWoodTypeName()).get());
+    	if(!ModItems.TOY_SCRATCHING_POSTS.containsKey(getWoodTypeName())){
+    		return ToyScratchingPostItem.CompatScratchingPost.getOfType(getWoodTypeName());
+    	}
+    	return new ItemStack(ModItems.TOY_SCRATCHING_POSTS.get(getWoodTypeName()).get()); 
     }
 
     public void setWoodType(String woodType) {

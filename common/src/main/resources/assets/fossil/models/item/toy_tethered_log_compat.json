@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fossil:item/toy/toy_tethered_log_compat_0",
+    "layer1": "fossil:item/toy/toy_tethered_log_compat_1"
+  }
+}
