@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.compat.jei;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
@@ -34,21 +35,12 @@ public class CompatTetheredLogJEI implements IIngredientSubtypeInterpreter<ItemS
 
 	public static List<CraftingRecipe> createRecipes(IStackHelper stackHelper) {
 		List<CraftingRecipe> list = new ArrayList<>();
-		BuiltInRegistries.ITEM.forEach(item -> {
-			if (CompatTetheredLogRecipe.isValid(item.getDefaultInstance())) {
-				list.add(makeRecipe((BlockItem) item));
-			}
-		});
+		List<BlockItem> validIngredients = CompatTetheredLogRecipe.getValidIngredients();
+		for (Iterator<BlockItem> iter = validIngredients.iterator(); iter.hasNext();) {
+			list.add(CompatTetheredLogRecipe.getJEIREIRecipe(iter.next()));
+		}
 		return list;
 
 	}
 
-	private static ShapedRecipe makeRecipe(BlockItem blockItem) {
-		ItemStack output = ToyTetheredLogItem.CompatTetheredLog.getOfType(blockItem.getBlock());
-		NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, Ingredient.of(Items.STRING),
-				Ingredient.of(Items.STRING), Ingredient.of(blockItem));
-		return new ShapedRecipe(
-				FossilMod.location("compat_tethered_log_" + blockItem.arch$registryName().toString().replace(':', '-')),
-				"", CraftingBookCategory.MISC, 1, 3, inputs, output);
-	}
 }

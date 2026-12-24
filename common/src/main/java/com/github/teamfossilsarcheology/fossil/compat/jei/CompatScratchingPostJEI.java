@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.compat.jei;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
@@ -32,22 +33,11 @@ public class CompatScratchingPostJEI implements IIngredientSubtypeInterpreter<It
 
 	public static List<CraftingRecipe> createRecipes(IStackHelper stackHelper) {
 		List<CraftingRecipe> list = new ArrayList<>();
-		BuiltInRegistries.ITEM.forEach(item -> {
-			if (CompatScratchingPostRecipe.isValid(item.getDefaultInstance())) {
-				list.add(makeRecipe((BlockItem) item));
-			}
-		});
+		List<BlockItem> validIngredients = CompatScratchingPostRecipe.getValidIngredients();
+		for (Iterator<BlockItem> iter = validIngredients.iterator(); iter.hasNext();) {
+			list.add(CompatScratchingPostRecipe.getJEIREIRecipe(iter.next()));
+		}
 		return list;
 
-	}
-
-	private static ShapedRecipe makeRecipe(BlockItem blockItem) {
-		ItemStack output = ToyScratchingPostItem.CompatScratchingPost.getOfType(blockItem.getBlock());
-		Ingredient wool = Ingredient.of(ItemTags.WOOL);
-		NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, wool, wool, wool, wool,
-				Ingredient.of(Items.STICK), wool, Ingredient.EMPTY, Ingredient.of(blockItem), Ingredient.EMPTY);
-		return new ShapedRecipe(
-				FossilMod.location("compat_scratching_post_" + blockItem.arch$registryName().toString().replace(':', '-')),
-				"", CraftingBookCategory.MISC, 3, 3, inputs, output);
 	}
 }

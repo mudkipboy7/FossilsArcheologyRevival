@@ -2,6 +2,7 @@ package com.github.teamfossilsarcheology.fossil.compat.rei;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Iterator;
 import java.util.List;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
@@ -32,24 +33,13 @@ public class CompatScratchingPostREI implements CraftingRecipeFiller<CompatScrat
 	@Override
 	public Collection<Display> apply(CompatScratchingPostRecipe recipe) {
 		List<Display> displays = new ArrayList<>();
-		BuiltInRegistries.ITEM.forEach(item -> {
-			if (CompatScratchingPostRecipe.isValid(item.getDefaultInstance())) {
-				displays.add(new DefaultShapedDisplay(makeRecipe((BlockItem) item)));
-			}
-		});
+		List<BlockItem> validIngredients = CompatScratchingPostRecipe.getValidIngredients();
+		for (Iterator<BlockItem> iter = validIngredients.iterator(); iter.hasNext();) {
+			ShapedRecipe rec = CompatScratchingPostRecipe.getJEIREIRecipe(iter.next());
+			displays.add(new DefaultShapedDisplay(rec));
+		}
 		return displays;
 	}
-
-	private static ShapedRecipe makeRecipe(BlockItem blockItem) {
-		ItemStack output = ToyScratchingPostItem.CompatScratchingPost.getOfType(blockItem.getBlock());
-		Ingredient wool = Ingredient.of(ItemTags.WOOL);
-		NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, wool, wool, wool, wool,
-				Ingredient.of(Items.STICK), wool, Ingredient.EMPTY, Ingredient.of(blockItem), Ingredient.EMPTY);
-		return new ShapedRecipe(
-				FossilMod.location("compat_scratching_post_" + blockItem.arch$registryName().toString().replace(':', '-')),
-				"", CraftingBookCategory.MISC, 3, 3, inputs, output);
-	}
-	
 	@Override
 	public Class<CompatScratchingPostRecipe> getRecipeClass() {
 		return CompatScratchingPostRecipe.class;

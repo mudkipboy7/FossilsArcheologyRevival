@@ -2,6 +2,7 @@ package com.github.teamfossilsarcheology.fossil.compat.rei;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Iterator;
 import java.util.List;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
@@ -33,23 +34,13 @@ public class CompatTetheredLogREI implements CraftingRecipeFiller<CompatTethered
 	@Override
 	public Collection<Display> apply(CompatTetheredLogRecipe recipe) {
 		List<Display> displays = new ArrayList<>();
-		BuiltInRegistries.ITEM.forEach(item -> {
-			if (CompatTetheredLogRecipe.isValid(item.getDefaultInstance())) {
-				displays.add(new DefaultShapedDisplay(makeRecipe((BlockItem) item)));
-			}
-		});
+		List<BlockItem> validIngredients = CompatTetheredLogRecipe.getValidIngredients();
+		for (Iterator<BlockItem> iter = validIngredients.iterator(); iter.hasNext();) {
+			ShapedRecipe rec = CompatTetheredLogRecipe.getJEIREIRecipe(iter.next());
+			displays.add(new DefaultShapedDisplay(rec));
+		}
 		return displays;
 	}
-
-	private static ShapedRecipe makeRecipe(BlockItem blockItem) {
-		ItemStack output = ToyTetheredLogItem.CompatTetheredLog.getOfType(blockItem.getBlock());
-		NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, Ingredient.of(Items.STRING),
-				Ingredient.of(Items.STRING), Ingredient.of(blockItem));
-		return new ShapedRecipe(
-				FossilMod.location("compat_tethered_log_" + blockItem.arch$registryName().toString().replace(':', '-')),
-				"", CraftingBookCategory.MISC, 1, 3, inputs, output);
-	}
-	
 	@Override
 	public Class<CompatTetheredLogRecipe> getRecipeClass() {
 		return CompatTetheredLogRecipe.class;

@@ -1,11 +1,17 @@
 package com.github.teamfossilsarcheology.fossil.recipe;
 
+import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
+import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.item.ToyScratchingPostItem;
 import com.github.teamfossilsarcheology.fossil.item.ToyTetheredLogItem;
 
+import me.shedaniel.rei.plugin.common.displays.crafting.DefaultShapedDisplay;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.inventory.CraftingContainer;
@@ -15,7 +21,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CustomRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
@@ -68,12 +76,49 @@ public class CompatTetheredLogRecipe extends CustomRecipe {
 		return false;
 	}
 
-	public static boolean isValid(ItemStack stack) {
+	private static boolean isValid(ItemStack stack) {
 		if (stack.getItem() instanceof BlockItem blockItem) {
 			String nameSpace = stack.getItem().arch$registryName().getNamespace();
-			return ALLOW_ANY || (stack.is(ItemTags.LOGS) && nameSpace != "minecraft" && nameSpace != "fossil");
+			String ID = stack.getItem().arch$registryName().getPath();
+			/*
+			 * This filters out anything that is not a log, anything thats from vanilla or
+			 * this mod, and anything thats a stripped log or wood (all sides bark)
+			 */
+			return ALLOW_ANY || (stack.is(ItemTags.LOGS) && nameSpace != "minecraft" && nameSpace != "fossil"
+					&& !ID.contains("stripped") && !ID.contains("wood"));
 
 		}
 		return false;
+	}
+
+	public static List<BlockItem> getValidIngredients() {
+		List<BlockItem> valids = new ArrayList<>();
+		// Iterates over every item in the game to find which ones are valid
+		for (Iterator<Item> iter = BuiltInRegistries.ITEM.iterator(); iter.hasNext();) {
+			Item item = iter.next();
+			if (isValid(item.getDefaultInstance())) {
+				valids.add((BlockItem) item);
+			}
+		}
+		return valids;
+	}
+
+	public static List<ItemStack> getValidCraftableToys() {
+		List<ItemStack> toys = new ArrayList<>();
+		List<BlockItem> ingredients = getValidIngredients();
+		for (Iterator<BlockItem> iter = ingredients.iterator(); iter.hasNext();) {
+			BlockItem blockItem = iter.next();
+			toys.add(ToyTetheredLogItem.CompatTetheredLog.getOfType(blockItem.getBlock()));
+		}
+		return toys;
+	}
+
+	public static ShapedRecipe getJEIREIRecipe(BlockItem blockItem) {
+		ItemStack output = ToyTetheredLogItem.CompatTetheredLog.getOfType(blockItem.getBlock());
+		NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, Ingredient.of(Items.STRING),
+				Ingredient.of(Items.STRING), Ingredient.of(blockItem));
+		return new ShapedRecipe(
+				FossilMod.location("compat_tethered_log_" + blockItem.arch$registryName().toString().replace(':', '-')),
+				"", CraftingBookCategory.MISC, 1, 3, inputs, output);
 	}
 }
