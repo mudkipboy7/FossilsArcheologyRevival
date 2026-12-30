@@ -1,14 +1,94 @@
 package com.github.teamfossilsarcheology.fossil.forge.data.providers;
 
+import static com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo.MUTANT_PLANT;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.ANCIENT_CLOCK;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.ANCIENT_HELMET;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.ANCIENT_JAVELIN;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.ANCIENT_KEY;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.ANCIENT_SWORD;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.ANU_BOSS_SPAWN_EGG;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.AQUATIC_SCARAB_GEM;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.ARTIFICIAL_HONEYCOMB;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.BIO_FOSSIL;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.BIO_GOO;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.BLANK_POSTER;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.BONE_BOOTS;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.BONE_CHESTPLATE;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.BONE_HELMET;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.BONE_LEGGINGS;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.BROKEN_HELMET;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.BROKEN_SWORD;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.CALAMITES_FOSSIL_SAPLING;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.CHICKEN_ESSENCE;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.COOKED_CHICKEN_SOUP;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.COOKED_EGG;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.CORDAITES_FOSSIL_SAPLING;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.DIAMOND_JAVELIN;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.DINOPEDIA;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.ELASMOTHERIUM_FUR;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.FAILURESAURUS_FLESH;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.FAILURESAURUS_POSTER;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.FAILURESAURUS_SPAWN_EGG;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.FERN_SEED;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.FERN_SEED_FOSSIL;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.FROZEN_MEAT;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.GOLD_JAVELIN;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.IRON_JAVELIN;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.MAGIC_CONCH;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.MAMMOTH_FUR;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.MUSIC_DISC_ANU;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.MUSIC_DISC_BONES;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.MUSIC_DISC_DISCOVERY;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.MUSIC_DISC_SCARAB;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.PALM_FOSSIL_SAPLING;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.POTTERY_SHARD;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.PlANT_FOSSIL;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.RAW_CHICKEN_SOUP;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.RELIC_SCRAP;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.SCARAB_AXE;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.SCARAB_BOOTS;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.SCARAB_CHESTPLATE;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.SCARAB_GEM;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.SCARAB_HELMET;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.SCARAB_HOE;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.SCARAB_LEGGINGS;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.SCARAB_PICKAXE;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.SCARAB_SHOVEL;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.SCARAB_SWORD;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.SCARAB_UPGRADE_SMITHING_TEMPLATE;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.SENTRY_PIGLIN_SPAWN_EGG;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.SHALE_FOSSIL;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.SIGILLARIA_FOSSIL_SAPLING;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.SKULL_STICK;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.STONE_JAVELIN;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.STONE_TABLET;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.STUNTED_ESSENCE;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.TAR_BUCKET;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.TAR_DROP;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.TAR_FOSSIL;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.TAR_SLIME_SPAWN_EGG;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.TEMPSKYA_FOSSIL_SAPLING;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.THERIZINOSAURUS_DOWN;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.TOOTH_DAGGER;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.TOY_BALLS;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.TOY_SCRATCHING_POSTS;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.TOY_TETHERED_LOGS;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.WHIP;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.WOODEN_JAVELIN;
+
+import java.util.Objects;
+
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.block.ModBlocks;
 import com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.VanillaEntityInfo;
 import com.github.teamfossilsarcheology.fossil.item.JavelinItem;
+import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import com.github.teamfossilsarcheology.fossil.item.ToyBallItem;
 import com.github.teamfossilsarcheology.fossil.item.ToyScratchingPostItem;
 import com.github.teamfossilsarcheology.fossil.item.ToyTetheredLogItem;
+
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -21,11 +101,6 @@ import net.minecraftforge.client.model.generators.ModelBuilder;
 import net.minecraftforge.client.model.generators.ModelFile;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.registries.ForgeRegistries;
-
-import java.util.Objects;
-
-import static com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo.MUTANT_PLANT;
-import static com.github.teamfossilsarcheology.fossil.item.ModItems.*;
 
 public class ModItemProvider extends ItemModelProvider {
     public static final int ADVANCEMENT_ICON_MODEL_DATA = 1;
@@ -49,6 +124,13 @@ public class ModItemProvider extends ItemModelProvider {
         for (RegistrySupplier<ToyTetheredLogItem> toy : TOY_TETHERED_LOGS.values()) {
             customItem(key(toy.get()), "toy");
         }
+        // Compat toy items
+		withExistingParent(ModItems.TOY_TETHERED_LOG_COMPAT.getId().getPath(), "item/generated")
+				.texture("layer0", FossilMod.location(ITEM_FOLDER + "/toy/toy_tethered_log_compat_0"))
+				.texture("layer1", FossilMod.location(ITEM_FOLDER + "/toy/toy_tethered_log_compat_1"));
+		withExistingParent(ModItems.TOY_SCRATCHING_POST_COMPAT.getId().getPath(), "item/generated")
+				.texture("layer0", FossilMod.location(ITEM_FOLDER + "/toy/toy_scratching_post_compat_0"))
+				.texture("layer1", FossilMod.location(ITEM_FOLDER + "/toy/toy_scratching_post_compat_1"));
 
         // Dino Items
         for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {

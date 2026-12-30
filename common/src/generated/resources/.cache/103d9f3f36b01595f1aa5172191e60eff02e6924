@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-24T03:03:51.221922	Registries
+// 1.20.1	2026-12-29T19:34:50.4672548	Registries
 1a7a829524ea52685fb92fe64ce72b0ab8bf2f9d data/fossil/damage_type/aquatic_suffocate.json
 aadd88ea48fd90321810f28d282616cd9ae6b556 data/fossil/dimension_type/anu_lair.json
 aadd88ea48fd90321810f28d282616cd9ae6b556 data/fossil/dimension_type/treasure_room.json
@@ -37,6 +37,7 @@ b8bae5438a8c2e82c947c498c89e0e3b714b8c06 data/fossil/worldgen/placed_feature/vol
 69fc0eb13b28bfa695fa1c26285677ba277aa780 data/fossil/worldgen/placed_feature/volcano_lake_lava.json
 25fbe93ae8b9e398a79c5a7ae17069d3c4a8a8b7 data/fossil/worldgen/placed_feature/volcano_magma_disk.json
 16ecee2742a9a75d86a25e3d6b00fa37882d7bba data/fossil/worldgen/placed_feature/volcano_vent.json
+cee00b4556db5f61f5655f5268d075aa99606466 data/fossil/worldgen/processor_list/egyptian_academy.json
 3590feb56437261443e31a569dc5b9a540eb0774 data/fossil/worldgen/structure/anu_castle.json
 c32220b2b2ff2b0a02bb171bb1f45654490aee46 data/fossil/worldgen/structure/aztec_temple.json
 d62d6e0f0fd64d84e93f2cd031abff28a97643ff data/fossil/worldgen/structure/aztec_weapon_shop.json
@@ -69,7 +70,7 @@ bc2deb701422799b9ad33258b26c33c54e745c89 data/fossil/worldgen/template_pool/anu_
 18b66ebda5fdfb18a49e9101f328a08a166874c5 data/fossil/worldgen/template_pool/archeo_taiga_basement_pool.json
 1d6278221c3e3869c619d4104d05002a7a4f6336 data/fossil/worldgen/template_pool/aztec_temple.json
 d4a7117075d09e36049e2949eff69dae1a64a284 data/fossil/worldgen/template_pool/aztec_weapon_shop.json
-dd174fe69273e4277ae5c2423f875fb437741456 data/fossil/worldgen/template_pool/egyptian_academy.json
+56fb899c39f7cbe30820674f22dd49a382d43f50 data/fossil/worldgen/template_pool/egyptian_academy.json
 fea8e41eb9375a7afca141525f720e9cac90533a data/fossil/worldgen/template_pool/fossil_site/basement_pool_badlands.json
 67828a0658468705378e801b5d2dff283a56c6fe data/fossil/worldgen/template_pool/fossil_site/basement_pool_desert.json
 5225af1282884a74dbff9771fe4854268531a2e2 data/fossil/worldgen/template_pool/fossil_site/basement_pool_normal.json

@@ -118,9 +118,12 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         for (RegistrySupplier<ToyScratchingPostItem> toy : TOY_SCRATCHING_POSTS.values()) {
             filterPark.add(toy.get());
         }
+        filterPark.add(ModItems.TOY_SCRATCHING_POST_COMPAT.get());
         for (RegistrySupplier<ToyTetheredLogItem> toy : TOY_TETHERED_LOGS.values()) {
             filterPark.add(toy.get());
         }
+        filterPark.add(ModItems.TOY_TETHERED_LOG_COMPAT.get());
+
         var filterVases = tag(ModItemTags.FILTER_VASES);
         for (RegistrySupplier<VaseBlock> vase : VASES) {
             filterVases.add(vase.get().asItem());

@@ -34,6 +34,7 @@
     "fossil:toy_scratching_post_dark_oak",
     "fossil:toy_scratching_post_mangrove",
     "fossil:toy_scratching_post_spruce",
+    "fossil:toy_scratching_post_compat",
     "fossil:toy_tethered_log_bamboo",
     "fossil:toy_tethered_log_cherry",
     "fossil:toy_tethered_log_crimson",
@@ -44,6 +45,7 @@
     "fossil:toy_tethered_log_jungle",
     "fossil:toy_tethered_log_dark_oak",
     "fossil:toy_tethered_log_mangrove",
-    "fossil:toy_tethered_log_spruce"
+    "fossil:toy_tethered_log_spruce",
+    "fossil:toy_tethered_log_compat"
   ]
 }

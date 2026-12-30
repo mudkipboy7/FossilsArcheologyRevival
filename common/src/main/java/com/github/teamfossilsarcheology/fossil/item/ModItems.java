@@ -8,6 +8,8 @@ import com.github.teamfossilsarcheology.fossil.entity.ToyBase;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.VanillaEntityInfo;
 import com.github.teamfossilsarcheology.fossil.material.ModFluids;
+import com.github.teamfossilsarcheology.fossil.recipe.CompatScratchingPostRecipe;
+import com.github.teamfossilsarcheology.fossil.recipe.CompatTetheredLogRecipe;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import com.github.teamfossilsarcheology.fossil.util.TimePeriod;
 import dev.architectury.core.item.ArchitecturyBucketItem;
@@ -159,9 +161,10 @@ public class ModItems {
 
     public static final Map<DyeColor, RegistrySupplier<ToyBallItem>> TOY_BALLS = Arrays.stream(DyeColor.values()).collect(Collectors.toMap(Function.identity(), ModItems::registerBall));
     public static final Map<String, RegistrySupplier<ToyTetheredLogItem>> TOY_TETHERED_LOGS = WoodType.values().filter(ToyBase::isVanillaWood).collect(Collectors.toMap(WoodType::name, ModItems::registerTetheredLog));
+    public static final Map<String, RegistrySupplier<ToyScratchingPostItem>> TOY_SCRATCHING_POSTS = WoodType.values().filter(ToyBase::isVanillaWood).collect(Collectors.toMap(WoodType::name, ModItems::registerScratchingPost));
+    // Compat toys
     public static final RegistrySupplier<Item> TOY_TETHERED_LOG_COMPAT = ITEMS.register("toy_tethered_log_compat",
             () -> new ToyTetheredLogItem.CompatTetheredLog(new Item.Properties()));
-    public static final Map<String, RegistrySupplier<ToyScratchingPostItem>> TOY_SCRATCHING_POSTS = WoodType.values().filter(ToyBase::isVanillaWood).collect(Collectors.toMap(WoodType::name, ModItems::registerScratchingPost));
     public static final RegistrySupplier<Item> TOY_SCRATCHING_POST_COMPAT = ITEMS.register("toy_scratching_post_compat",
             () -> new ToyScratchingPostItem.CompatScratchingPost(new Item.Properties()));
 
@@ -188,5 +191,14 @@ public class ModItems {
         ITEMS.register();
         CreativeTabRegistry.modify(ModTabs.FA_OTHER_ITEM_TAB, (featureFlagSet, output, canUseGameMasterBlocks) ->
                 output.accept(SCARAB_UPGRADE_SMITHING_TEMPLATE.get()));
+        
+        // Adds the compat toys to the tab
+        CreativeTabRegistry.modify(ModTabs.FA_BLOCK_TAB, (featureFlagSet, output, canUseGameMasterBlocks) ->
+    			CompatTetheredLogRecipe.getValidCraftableToys().forEach((x)-> output.accept(x)));
+        CreativeTabRegistry.modify(ModTabs.FA_BLOCK_TAB, (featureFlagSet, output, canUseGameMasterBlocks) ->
+        		CompatScratchingPostRecipe.getValidCraftableToys().forEach((x)-> output.accept(x)));
+
+
+        		
     }
 }

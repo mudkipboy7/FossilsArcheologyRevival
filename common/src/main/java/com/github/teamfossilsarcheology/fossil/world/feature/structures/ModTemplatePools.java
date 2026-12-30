@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.world.feature.structures;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
+import com.github.teamfossilsarcheology.fossil.world.feature.processorlists.ModProcessorLists;
 import com.google.common.collect.ImmutableList;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.Holder;
@@ -8,9 +9,11 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.data.worldgen.Pools;
+import net.minecraft.data.worldgen.ProcessorLists;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
 
 public class ModTemplatePools {
     public static final ResourceKey<StructureTemplatePool> ANU_CASTLE_NORTH_EAST = createKey("anu_castle/north_east_pool");
@@ -61,6 +64,9 @@ public class ModTemplatePools {
     public static void bootstrap(BootstapContext<StructureTemplatePool> context) {
         HolderGetter<StructureTemplatePool> pools = context.lookup(Registries.TEMPLATE_POOL);
         Holder<StructureTemplatePool> emptyPool = pools.getOrThrow(Pools.EMPTY);
+        HolderGetter<StructureProcessorList> processorLists = context.lookup(Registries.PROCESSOR_LIST);
+        Holder<StructureProcessorList> ACADEMY_PROCESSORS = processorLists.getOrThrow(ModProcessorLists.ACADEMY_PROCESSOR);
+
         simple(ANU_CASTLE_START, "fossil:anu_castle_nw", context);
         simple(ANU_CASTLE_NORTH_EAST, "fossil:anu_castle_ne", context);
         simple(ANU_CASTLE_SOUTH_EAST, "fossil:anu_castle_se", context);
@@ -71,8 +77,10 @@ public class ModTemplatePools {
 
         simple(AZTEC_TEMPLE_KEY, "fossil:aztec/aztec_temple_ruined", context);
         simple(AZTEC_WEAPON_SHOP_KEY, "fossil:aztec/aztec_weapon_shop_ruined", context);
-        simple(EGYPTIAN_ACADEMY_KEY, "fossil:egyptian_academy", context);
-
+        //simple(EGYPTIAN_ACADEMY_KEY, "fossil:egyptian_academy", context);
+        context.register(EGYPTIAN_ACADEMY_KEY, new StructureTemplatePool(emptyPool, ImmutableList.of(
+                Pair.of(StructurePoolElement.single("fossil:egyptian_academy", ACADEMY_PROCESSORS), 1)),
+                StructureTemplatePool.Projection.RIGID));
         simple(ARCHEO_PLAINS_BASEMENT_KEY, "fossil:houses/archeo_house_plains_base", context);
         simple(ARCHEO_TAIGA_BASEMENT_KEY, "fossil:houses/archeo_house_taiga_base", context);
         simple(PALEO_PLAINS_BASEMENT_KEY, "fossil:houses/paleo_house_plains_base", context);

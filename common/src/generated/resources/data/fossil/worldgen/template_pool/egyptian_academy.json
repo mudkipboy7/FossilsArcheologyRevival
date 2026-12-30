@@ -4,9 +4,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "fossil:egyptian_academy",
-        "processors": {
-          "processors": []
-        },
+        "processors": "fossil:egyptian_academy",
         "projection": "rigid"
       },
       "weight": 1

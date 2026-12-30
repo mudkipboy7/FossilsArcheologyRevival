@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-18T15:49:18.3952772	Item Models: fossil
+// 1.20.1	2026-12-29T19:34:50.4712657	Item Models: fossil
 370955b022b99d2b5d5a7ef4e95622b57f7c91b1 assets/fossil/models/item/acrocanthosaurus_dna.json
 85278cf934a028444f8b185c2c311b061e0ea0bd assets/fossil/models/item/alligator_gar_dna.json
 51ab511af360e56776aeb0c4922c7c04017afa87 assets/fossil/models/item/allosaurus_dna.json
@@ -742,6 +742,7 @@ baee89742a1f5528455262ef86c3da54cd52c2ce assets/fossil/models/item/toy_ball_yell
 14b30ea19a27c4747ece83bb3d031448fe463709 assets/fossil/models/item/toy_scratching_post_bamboo.json
 b93f2e8713b462fd3f71d97522ac96ec0e5440f0 assets/fossil/models/item/toy_scratching_post_birch.json
 776ff4513bc8c481b04bb40ea06e7ac5ac64a12c assets/fossil/models/item/toy_scratching_post_cherry.json
+857f0d110a623579ef2a0172f76955b259bccc04 assets/fossil/models/item/toy_scratching_post_compat.json
 2dfb12bf16c365fc4bea60c3bded02643965bf99 assets/fossil/models/item/toy_scratching_post_crimson.json
 c7f40dc661dc8d030f21c5abd7ba9c1fb3291c6e assets/fossil/models/item/toy_scratching_post_dark_oak.json
 39fee9392eaa55be0a7e65bd17d43c4b3daf7b68 assets/fossil/models/item/toy_scratching_post_jungle.json
@@ -754,6 +755,7 @@ ed5e517497c6d8f7ea580cf1460a683f615b2137 assets/fossil/models/item/toy_tethered_
 a9f32b54e4e2d0840f0b0517fa6b5721583886d5 assets/fossil/models/item/toy_tethered_log_bamboo.json
 61322f9652e77a629df0b5dbd54141991e9a19cb assets/fossil/models/item/toy_tethered_log_birch.json
 7928a8839bf8d49a0cda068c1810945d452e2ae2 assets/fossil/models/item/toy_tethered_log_cherry.json
+24f01191087d88cf4e67ef0c2c317dd66c7ccd45 assets/fossil/models/item/toy_tethered_log_compat.json
 de9f268940bc2faeccb535217550bbe89f1d390c assets/fossil/models/item/toy_tethered_log_crimson.json
 66f208b95d0bf72b6070144a27ad1da06e1444dd assets/fossil/models/item/toy_tethered_log_dark_oak.json
 a1472c555b467d85d7767853f0e9388759a7e44b assets/fossil/models/item/toy_tethered_log_jungle.json

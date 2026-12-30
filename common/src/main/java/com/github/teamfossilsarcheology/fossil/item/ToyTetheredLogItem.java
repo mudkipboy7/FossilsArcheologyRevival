@@ -89,7 +89,9 @@ public class ToyTetheredLogItem extends Item {
 		public static Block getTypeOf(ItemStack itemStack) {
 			if (itemStack.getItem() instanceof CompatTetheredLog && itemStack.getTag() != null
 					&& itemStack.getTag().contains("block")) {
-				return BuiltInRegistries.BLOCK.get(new ResourceLocation(itemStack.getTag().getString("block")));
+				ResourceLocation x = new ResourceLocation(itemStack.getTag().getString("block"));
+				if (BuiltInRegistries.BLOCK.containsKey(x))
+					return BuiltInRegistries.BLOCK.get(x);
 			}
 			return Blocks.AIR;
 
@@ -97,8 +99,11 @@ public class ToyTetheredLogItem extends Item {
 
 		@Override
 		public Component getName(ItemStack itemStack) {
-			return Component.literal("Tethered ").append(Component.translatable(getTypeOf(itemStack).getDescriptionId()));
+			Block block = getTypeOf(itemStack);
+			String desc = block == null ? "NULL" : block.getDescriptionId();
+			return Component.literal("Tethered ").append(Component.translatable(desc));
 		}
+
 		@Override
 		protected String getType(ItemStack itemStack) {
 			return getTypeOf(itemStack).arch$registryName().toString();

@@ -74,17 +74,17 @@ public class FilterTab {
 		var enabledButton = buttons.stream().filter(button -> button.filter.enabled).findFirst();
 		enabledButton.ifPresent(filterButton -> stacks.removeIf(stack -> !stack.is(filterButton.filter.tag)));
 		screen.getMenu().items.addAll(stacks);
-		tryAddCompatToys(screen);
+		//tryAddCompatToys(screen);
 
 	}
 
-	private void tryAddCompatToys(CreativeModeInventoryScreen screen) {
-		Optional<TagKey<Item>> tag = getTag();
-		if (tag.isPresent() && tag.get() == ModItemTags.FILTER_PARK) {
-			screen.getMenu().items.addAll(CompatTetheredLogRecipe.getValidCraftableToys());
-			screen.getMenu().items.addAll(CompatScratchingPostRecipe.getValidCraftableToys());
-		}
-	}
+	//private void tryAddCompatToys(CreativeModeInventoryScreen screen) {
+	//	Optional<TagKey<Item>> tag = getTag();
+	//	if (tag.isPresent() && tag.get() == ModItemTags.FILTER_PARK) {
+	//		screen.getMenu().items.addAll(CompatTetheredLogRecipe.getValidCraftableToys());
+	//		screen.getMenu().items.addAll(CompatScratchingPostRecipe.getValidCraftableToys());
+	//	}
+	//}
 
 	public Optional<TagKey<Item>> getTag() {
 		var enabledButton = buttons.stream().filter(button -> button.filter.enabled).findFirst();

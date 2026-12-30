@@ -20,6 +20,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -93,17 +94,20 @@ public class ToyScratchingPostItem extends Item {
 		public static Block getTypeOf(ItemStack itemStack) {
 			if (itemStack.getItem() instanceof CompatScratchingPost && itemStack.getTag() != null
 					&& itemStack.getTag().contains("block")) {
-				return BuiltInRegistries.BLOCK.get(new ResourceLocation(itemStack.getTag().getString("block")));
+				ResourceLocation key = new ResourceLocation(itemStack.getTag().getString("block"));
+				if (BuiltInRegistries.BLOCK.containsKey(key))
+					return BuiltInRegistries.BLOCK.get(key);
 			}
-			return null;
+			return Blocks.AIR;
 
 		}
 
 		@Override
 		public Component getName(ItemStack itemStack) {
-			return Component.translatable(getTypeOf(itemStack).getDescriptionId()).append(" Scratching Post");
+			Block block = getTypeOf(itemStack);
+			String desc = block == null ? "NULL" : block.getDescriptionId();
+			return Component.translatable(desc).append(" Scratching Post");
 		}
-
 
 		@Override
 		protected String getType(ItemStack itemStack) {

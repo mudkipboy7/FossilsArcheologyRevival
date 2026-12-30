@@ -7,9 +7,12 @@ import com.github.teamfossilsarcheology.fossil.world.biome.ModBiomes;
 import com.github.teamfossilsarcheology.fossil.world.dimension.ModDimensions;
 import com.github.teamfossilsarcheology.fossil.world.feature.configuration.ModConfiguredFeatures;
 import com.github.teamfossilsarcheology.fossil.world.feature.placement.ModPlacedFeatures;
+import com.github.teamfossilsarcheology.fossil.world.feature.processorlists.ModProcessorLists;
+import com.github.teamfossilsarcheology.fossil.world.feature.processorlists.ModRuleTests;
 import com.github.teamfossilsarcheology.fossil.world.feature.structures.ModStructureSets;
 import com.github.teamfossilsarcheology.fossil.world.feature.structures.ModStructures;
 import com.github.teamfossilsarcheology.fossil.world.feature.structures.ModTemplatePools;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
@@ -30,7 +33,10 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
             .add(ForgeRegistries.Keys.BIOME_MODIFIERS, ForgeFossilBiomeModifiers::bootstrap)
             .add(Registries.TEMPLATE_POOL, ModTemplatePools::bootstrap)
             .add(Registries.DIMENSION_TYPE, ModDimensions::bootstrap)
-            .add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap);
+            .add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap)
+            .add(Registries.PROCESSOR_LIST, ModProcessorLists::bootstrap)
+            //.add(Registries.RULE_TEST, ModRuleTests::bootstrap)
+            ;
 
     public ModWorldGenProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, BUILDER, Set.of(FossilMod.MOD_ID));
